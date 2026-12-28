@@ -1,0 +1,7 @@
+Name: Shikhar Gautam
+Age: 20 years old
+Gender: Male
+Field of Study: Cybersecurity
+
+Summary:
+Shikhar is a dedicated cybersecurity student, currently 20 years old. He is passionate about the field of digital security and is likely studying topics such as network defense, cryptography, threat analysis, and secure software development. As an emerging professional in the cybersecurity domain, he is building a strong foundation to tackle modern digital threats and protect systems from evolving attacks.

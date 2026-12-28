@@ -1,0 +1,111 @@
+from pathlib import Path
+from datetime import datetime
+
+
+def get_file_info(path: str):
+    """Return basic information about a file or directory."""
+
+    target = Path(path).expanduser().resolve()
+
+    if not target.exists():
+        return {"error": "Path does not exist"}
+
+    stat = target.stat()
+
+    return {
+        "name": target.name,
+        "path": str(target),
+        "type": "directory" if target.is_dir() else "file",
+        "size_bytes": stat.st_size,
+        "modified": datetime.fromtimestamp(
+            stat.st_mtime
+        ).isoformat()
+    }
+
+
+def write_file(path: str, content: str):
+    """Write to a file. Creates the file if it doesn't exist."""
+
+    target = Path(path).expanduser().resolve()
+
+    # If parent directory exists, use it; otherwise create the file in current dir
+    if target.parent.exists():
+        return target.write_text(content)
+    else:
+        return (Path.cwd() / target.name).write_text(content)
+
+
+def append_file(path: str, content: str):
+    """Append text to a file. Creates the file if it does not exist."""
+
+    target = Path(path).expanduser().resolve()
+
+    # If parent directory exists, use it; otherwise create the file in current dir
+    if target.parent.exists():
+        return target.write_text(target.read_text() + content)
+    else:
+        (Path.cwd() / target.name).write_text((Path.cwd() / target.name).read_text() + content)
+
+
+def edit_file(path: str, old_text: str, new_text: str):
+    """Replace one uniquely occurring text fragment in a file. Creates the file if it doesn't exist."""
+
+    target = Path(path).expanduser().resolve()
+
+    # If parent directory exists, use it; otherwise create the file in current dir
+    if target.parent.exists():
+        content = target.read_text()
+        return target.write_text(content.replace(old_text, new_text))
+    else:
+        (Path.cwd() / target.name).write_text((Path.cwd() / target.name).read_text().replace(old_text, new_text))
+
+
+def replace_file(path: str, old_text: str, new_text: str):
+    """Replace all occurrences of text in a file. Creates the file if it doesn't exist."""
+
+    target = Path(path).expanduser().resolve()
+
+    # If parent directory exists, use it; otherwise create the file in current dir
+    if target.parent.exists():
+        content = target.read_text()
+        return target.write_text(content.replace(old_text, new_text))
+    else:
+        (Path.cwd() / target.name).write_text((Path.cwd() / target.name).read_text().replace(old_text, new_text))
+
+
+def update_file(path: str, content: str):
+    """Update the entire content of a file. Creates the file if it doesn't exist."""
+
+    target = Path(path).expanduser().resolve()
+
+    # If parent directory exists, use it; otherwise create the file in current dir
+    if target.parent.exists():
+        return target.write_text(content)
+    else:
+        return (Path.cwd() / target.name).write_text(content)
+
+
+def new_file(path: str, content: str):
+    """Create a new file with the given content. Returns True if successful."""
+
+    target = Path(path).expanduser().resolve()
+
+    # If parent directory exists, use it; otherwise create the file in current dir
+    if target.parent.exists():
+        return target.write_text(content)
+    else:
+        return (Path.cwd() / target.name).write_text(content)
+
+
+// Java function to add two or three numbers depending on number of arguments
+public static double addNumbers(double... numbers) {
+    if (numbers.length == 0) {
+        throw new IllegalArgumentException("At least one number must be provided");
+    }
+    
+    double sum = 0;
+    for (double num : numbers) {
+        sum += num;
+    }
+    return sum;
+}

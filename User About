@@ -1,0 +1,5 @@
+# User About Directory Marker
+# This file serves as the entry point for the "User About" directory structure.
+# Contents: []
+dir_type=directory
+status=created

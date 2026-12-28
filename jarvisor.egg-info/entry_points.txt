@@ -1,0 +1,2 @@
+[console_scripts]
+jarvisor = jarvisor.cli:main
